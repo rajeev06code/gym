@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Twitter, Instagram, Linkedin } from 'lucide-react';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 const trainers = [
   {
@@ -32,7 +33,7 @@ const trainers = [
 
 const Trainers = () => {
   return (
-    <section id="trainers" className="py-16 lg:py-24">
+    <section id="trainers" className="py-16 lg:py-24 animated-fade-in-up">
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl font-bold md:text-4xl">
@@ -43,32 +44,32 @@ const Trainers = () => {
           </p>
         </div>
         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {trainers.map((trainer) => (
-            <Card key={trainer.id} className="text-center group">
-              <CardContent className="p-6">
-                <div className="relative h-40 w-40 mx-auto rounded-full overflow-hidden ring-4 ring-primary/20 group-hover:ring-primary transition-all duration-300">
+          {trainers.map((trainer, index) => (
+            <Card key={trainer.id} className={cn("text-center group overflow-hidden transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-1", "animated-fade-in-up")} style={{animationDelay: `${index * 150}ms`}}>
+              <CardContent className="p-0">
+                <div className="relative h-80 w-full">
                   <Image
                     src={trainer.imageUrl}
                     alt={`Photo of ${trainer.name}`}
                     fill
-                    className="object-cover"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
                     data-ai-hint={trainer.imageHint}
                   />
                 </div>
               </CardContent>
-              <CardHeader className="pt-0">
-                <CardTitle className="text-xl">{trainer.name}</CardTitle>
+              <CardHeader className="pt-6">
+                <CardTitle className="text-2xl">{trainer.name}</CardTitle>
                 <p className="text-accent font-semibold">{trainer.specialization}</p>
               </CardHeader>
-              <CardFooter className="justify-center gap-4">
-                <Link href={trainer.socials.twitter} className="text-muted-foreground hover:text-primary">
-                  <Twitter className="h-5 w-5" />
+              <CardFooter className="justify-center gap-4 pb-6">
+                <Link href={trainer.socials.twitter} className="text-muted-foreground hover:text-primary transition-colors">
+                  <Twitter className="h-6 w-6" />
                 </Link>
-                <Link href={trainer.socials.instagram} className="text-muted-foreground hover:text-primary">
-                  <Instagram className="h-5 w-5" />
+                <Link href={trainer.socials.instagram} className="text-muted-foreground hover:text-primary transition-colors">
+                  <Instagram className="h-6 w-6" />
                 </Link>
-                <Link href={trainer.socials.linkedin} className="text-muted-foreground hover:text-primary">
-                  <Linkedin className="h-5 w-5" />
+                <Link href={trainer.socials.linkedin} className="text-muted-foreground hover:text-primary transition-colors">
+                  <Linkedin className="h-6 w-6" />
                 </Link>
               </CardFooter>
             </Card>

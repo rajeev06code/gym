@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
+import { cn } from '@/lib/utils';
 
 const facilities = [
   {
@@ -54,7 +55,7 @@ const facilities = [
 
 const Facilities = () => {
   return (
-    <section id="facilities" className="py-16 lg:py-24">
+    <section id="facilities" className="py-16 lg:py-24 animated-fade-in-up">
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl font-bold md:text-4xl">
@@ -65,19 +66,19 @@ const Facilities = () => {
           </p>
         </div>
         <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {facilities.map((facility) => (
-            <Card key={facility.id} className="overflow-hidden group relative aspect-square">
+          {facilities.map((facility, index) => (
+            <Card key={facility.id} className={cn("overflow-hidden group relative aspect-w-1 aspect-h-1", "animated-fade-in-up")} style={{animationDelay: `${index * 100}ms`}}>
               <Image
                 src={facility.imageUrl}
                 alt={facility.name}
                 fill
                 sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-110"
+                className="object-cover transition-transform duration-500 group-hover:scale-110"
                 data-ai-hint={facility.imageHint}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-all duration-300 group-hover:from-black/60"></div>
               <CardContent className="absolute bottom-0 left-0 p-4">
-                <h3 className="font-semibold text-white">{facility.name}</h3>
+                <h3 className="font-semibold text-lg text-white transition-all duration-300 group-hover:text-primary">{facility.name}</h3>
               </CardContent>
             </Card>
           ))}

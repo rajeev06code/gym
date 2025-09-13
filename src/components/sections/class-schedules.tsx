@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Clock, User } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const schedule = {
   Monday: [
@@ -36,7 +37,7 @@ const schedule = {
 
 const ClassSchedules = () => {
   return (
-    <section id="classes" className="py-16 lg:py-24 bg-card">
+    <section id="classes" className="py-16 lg:py-24 bg-secondary animated-fade-in-up">
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl font-bold md:text-4xl">
@@ -47,7 +48,7 @@ const ClassSchedules = () => {
           </p>
         </div>
         <Tabs defaultValue="Monday" className="mt-12 w-full">
-          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 bg-card border-border border">
             {Object.keys(schedule).map((day) => (
               <TabsTrigger key={day} value={day}>{day}</TabsTrigger>
             ))}
@@ -56,17 +57,17 @@ const ClassSchedules = () => {
             <TabsContent key={day} value={day}>
               <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {classes.map((classItem, index) => (
-                  <Card key={index} className="bg-background">
+                  <Card key={index} className={cn("bg-card border-primary/10 transition-all duration-300 hover:border-primary/50 animated-fade-in-up")} style={{animationDelay: `${index * 100}ms`}}>
                     <CardHeader>
                       <CardTitle className="text-xl text-primary">{classItem.name}</CardTitle>
                     </CardHeader>
                     <CardContent className="space-y-3 text-sm">
                       <div className="flex items-center gap-2 text-muted-foreground">
-                        <Clock className="h-4 w-4" />
+                        <Clock className="h-4 w-4 text-accent" />
                         <span>{classItem.time}</span>
                       </div>
                       <div className="flex items-center gap-2 text-muted-foreground">
-                        <User className="h-4 w-4" />
+                        <User className="h-4 w-4 text-accent" />
                         <span>Trainer: {classItem.trainer}</span>
                       </div>
                     </CardContent>

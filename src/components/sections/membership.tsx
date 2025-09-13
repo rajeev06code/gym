@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Check } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const plans = [
   {
@@ -44,7 +45,7 @@ const plans = [
 
 const Membership = () => {
   return (
-    <section id="membership" className="py-16 lg:py-24">
+    <section id="membership" className="py-16 lg:py-24 animated-fade-in-up">
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl font-bold md:text-4xl">
@@ -55,18 +56,22 @@ const Membership = () => {
           </p>
         </div>
         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {plans.map((plan) => (
+          {plans.map((plan, index) => (
             <Card
               key={plan.name}
-              className={`flex flex-col ${plan.isRecommended ? 'border-primary ring-2 ring-primary shadow-lg' : ''}`}
+              className={cn(
+                'flex flex-col border-2 transition-all duration-300 animated-fade-in-up',
+                plan.isRecommended ? 'border-primary ring-4 ring-primary/20 shadow-2xl shadow-primary/20' : 'border-border hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10',
+              )}
+              style={{animationDelay: `${index * 150}ms`}}
             >
               {plan.isRecommended && (
-                <Badge className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary">Recommended</Badge>
+                <Badge className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary px-4 py-1 text-sm">Recommended</Badge>
               )}
-              <CardHeader className="text-center">
-                <CardTitle className="text-2xl">{plan.name}</CardTitle>
+              <CardHeader className="text-center pt-10">
+                <CardTitle className="text-2xl font-semibold">{plan.name}</CardTitle>
                 <CardDescription>
-                  <span className="text-4xl font-bold text-foreground">{plan.price}</span>
+                  <span className="text-5xl font-bold text-foreground">{plan.price}</span>
                   <span className="text-muted-foreground">{plan.period}</span>
                 </CardDescription>
               </CardHeader>
@@ -81,7 +86,7 @@ const Membership = () => {
                 </ul>
               </CardContent>
               <CardFooter>
-                <Button className={`w-full ${plan.isRecommended ? 'bg-accent text-accent-foreground hover:bg-accent/90' : 'bg-primary hover:bg-primary/90'}`}>
+                <Button size="lg" className={cn('w-full', !plan.isRecommended && 'variant-outline')}>
                   Choose Plan
                 </Button>
               </CardFooter>

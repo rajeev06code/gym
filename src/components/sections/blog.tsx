@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 const blogPosts = [
   {
@@ -33,7 +34,7 @@ const blogPosts = [
 
 const Blog = () => {
   return (
-    <section id="blog" className="py-16 lg:py-24">
+    <section id="blog" className="py-16 lg:py-24 animated-fade-in-up">
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl font-bold md:text-4xl">
@@ -44,8 +45,8 @@ const Blog = () => {
           </p>
         </div>
         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {blogPosts.map((post) => (
-            <Card key={post.id} className="flex flex-col overflow-hidden group">
+          {blogPosts.map((post, index) => (
+            <Card key={post.id} className={cn("flex flex-col overflow-hidden group transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-1", `animated-fade-in-up`)} style={{animationDelay: `${index * 150}ms`}}>
               <div className="relative h-56 w-full">
                 <Image
                   src={post.imageUrl}
@@ -56,7 +57,7 @@ const Blog = () => {
                 />
               </div>
               <CardHeader>
-                <Badge variant="secondary" className="w-fit">{post.category}</Badge>
+                <Badge variant="secondary" className="w-fit bg-primary/10 text-primary">{post.category}</Badge>
                 <CardTitle className="mt-2 text-xl">{post.title}</CardTitle>
               </CardHeader>
               <CardContent className="flex-grow">

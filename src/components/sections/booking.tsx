@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 
 const Booking = () => {
   const { toast } = useToast();
@@ -19,7 +20,7 @@ const Booking = () => {
   };
 
   return (
-    <section id="booking" className="py-16 lg:py-24 bg-card">
+    <section id="booking" className="py-16 lg:py-24 bg-secondary animated-fade-in-up">
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-md">
@@ -31,7 +32,7 @@ const Booking = () => {
             </p>
           </div>
           <div>
-            <Card>
+            <Card className="bg-card border-primary/20">
               <CardHeader>
                 <CardTitle>Book Your Free Trial</CardTitle>
                 <CardDescription>Fill out the form below to get started.</CardDescription>
@@ -50,7 +51,7 @@ const Booking = () => {
                     <Label htmlFor="phone">Phone Number</Label>
                     <Input id="phone" type="tel" placeholder="(123) 456-7890" required />
                   </div>
-                  <Button type="submit" className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                  <Button type="submit" className="w-full">
                     Claim Free Trial
                   </Button>
                 </form>

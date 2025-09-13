@@ -13,14 +13,14 @@ const navLinks = [
 
 const Header = () => {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-sm">
+      <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
         <Link href="/" className="flex items-center gap-2">
-          <Dumbbell className="h-7 w-7 text-primary" />
-          <span className="font-headline text-2xl font-bold">Apex Fitness</span>
+          <Dumbbell className="h-8 w-8 text-primary" />
+          <span className="font-headline text-3xl font-bold">Apex Fitness</span>
         </Link>
 
-        <nav className="hidden md:flex md:items-center md:gap-6">
+        <nav className="hidden md:flex md:items-center md:gap-8">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -30,7 +30,7 @@ const Header = () => {
               {link.label}
             </Link>
           ))}
-          <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90">
+          <Button asChild>
             <Link href="#booking">Book Trial</Link>
           </Button>
         </nav>
@@ -43,11 +43,11 @@ const Header = () => {
                 <span className="sr-only">Toggle Menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right">
+            <SheetContent side="right" className="bg-background">
               <nav className="flex flex-col gap-6 pt-10">
                 <Link href="/" className="flex items-center gap-2 mb-4">
-                  <Dumbbell className="h-7 w-7 text-primary" />
-                  <span className="font-headline text-2xl font-bold">Apex Fitness</span>
+                  <Dumbbell className="h-8 w-8 text-primary" />
+                  <span className="font-headline text-3xl font-bold">Apex Fitness</span>
                 </Link>
                 {navLinks.map((link) => (
                   <Link
@@ -58,7 +58,7 @@ const Header = () => {
                     {link.label}
                   </Link>
                 ))}
-                 <Button asChild className="bg-accent text-accent-foreground hover:bg-accent/90 mt-4">
+                 <Button asChild className="mt-4">
                     <Link href="#booking">Book Trial</Link>
                 </Button>
               </nav>

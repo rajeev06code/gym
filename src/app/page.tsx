@@ -16,14 +16,16 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
-        <ClassSchedules />
-        <Membership />
-        <Trainers />
-        <Testimonials />
-        <Facilities />
-        <WorkoutTips />
-        <Blog />
-        <Booking />
+        <div className="space-y-24 md:space-y-32">
+          <ClassSchedules />
+          <Membership />
+          <Trainers />
+          <Testimonials />
+          <Facilities />
+          <WorkoutTips />
+          <Blog />
+          <Booking />
+        </div>
       </main>
       <Footer />
     </div>

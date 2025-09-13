@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const tips = [
   {
@@ -30,7 +31,7 @@ const tips = [
 
 const WorkoutTips = () => {
   return (
-    <section id="workout-tips" className="py-16 lg:py-24 bg-card">
+    <section id="workout-tips" className="py-16 lg:py-24 animated-fade-in-up">
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl font-bold md:text-4xl text-primary">
@@ -42,9 +43,9 @@ const WorkoutTips = () => {
         </div>
         <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {tips.map((tip, index) => (
-            <Card key={index} className="bg-background">
+            <Card key={index} className={cn("bg-card border-border transition-all duration-300 hover:border-primary/50 animated-fade-in-up")} style={{animationDelay: `${index * 100}ms`}}>
               <CardHeader>
-                <CardTitle className="flex items-center gap-3">
+                <CardTitle className="flex items-center gap-3 text-xl">
                   <CheckCircle className="h-6 w-6 text-accent" />
                   <span>{tip.title}</span>
                 </CardTitle>

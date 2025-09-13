@@ -36,11 +36,20 @@ const testimonials = [
     afterUrl: 'https://picsum.photos/seed/after3/400/400',
     afterHint: 'happy woman',
   },
+   {
+    id: 4,
+    name: 'David L.',
+    story: 'As someone who was new to fitness, Apex was the perfect place to start. The trainers are patient and created a plan that was perfect for me.',
+    beforeUrl: 'https://picsum.photos/seed/before4/400/400',
+    beforeHint: 'man thinking',
+    afterUrl: 'https://picsum.photos/seed/after4/400/400',
+    afterHint: 'confident man',
+  },
 ];
 
 const Testimonials = () => {
   return (
-    <section id="testimonials" className="py-16 lg:py-24 bg-card">
+    <section id="testimonials" className="py-16 lg:py-24 bg-secondary animated-fade-in-up">
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="font-headline text-3xl font-bold md:text-4xl">
@@ -61,8 +70,8 @@ const Testimonials = () => {
             {testimonials.map((testimonial) => (
               <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3">
                 <div className="p-1">
-                  <Card className="bg-background">
-                    <CardContent className="p-6 flex flex-col items-center text-center">
+                  <Card className="bg-card h-full">
+                    <CardContent className="p-6 flex flex-col items-center text-center h-full">
                       <div className="grid grid-cols-2 gap-2 mb-6 w-full">
                         <div className="relative aspect-square">
                           <Image
@@ -82,10 +91,10 @@ const Testimonials = () => {
                             className="rounded-md object-cover"
                             data-ai-hint={testimonial.afterHint}
                           />
-                          <div className="absolute bottom-1 left-1 bg-accent text-white text-xs px-2 py-0.5 rounded-full">After</div>
+                          <div className="absolute bottom-1 left-1 bg-accent text-accent-foreground text-xs px-2 py-0.5 rounded-full">After</div>
                         </div>
                       </div>
-                      <blockquote className="text-muted-foreground italic">
+                      <blockquote className="text-muted-foreground italic flex-grow">
                         "{testimonial.story}"
                       </blockquote>
                       <p className="mt-4 font-bold text-primary">- {testimonial.name}</p>
