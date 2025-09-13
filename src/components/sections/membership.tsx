@@ -1,8 +1,11 @@
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useLeadModal } from '@/hooks/use-lead-modal';
 
 const plans = [
   {
@@ -44,6 +47,8 @@ const plans = [
 ];
 
 const Membership = () => {
+  const { openModal } = useLeadModal();
+
   return (
     <section id="membership" className="py-16 lg:py-24 animated-fade-in-up">
       <div className="container mx-auto px-6">
@@ -86,7 +91,7 @@ const Membership = () => {
                 </ul>
               </CardContent>
               <CardFooter>
-                <Button size="lg" className={cn('w-full', !plan.isRecommended && 'variant-outline')}>
+                <Button onClick={openModal} size="lg" className={cn('w-full', !plan.isRecommended && 'variant-outline')}>
                   Choose Plan
                 </Button>
               </CardFooter>

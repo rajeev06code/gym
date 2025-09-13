@@ -1,9 +1,13 @@
+'use client';
+
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { useLeadModal } from '@/hooks/use-lead-modal';
 
 const Hero = () => {
+  const { openModal } = useLeadModal();
+
   return (
     <section className="relative h-screen min-h-[600px] flex flex-col items-center justify-center text-center text-white overflow-hidden">
       <div className="absolute inset-0 w-full h-full">
@@ -27,14 +31,12 @@ const Hero = () => {
           Unleash your potential with our world-class trainers, state-of-the-art facilities, and a community that inspires you to be your best.
         </p>
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4" style={{ animationDelay: '0.4s' }}>
-          <Button asChild size="lg" className="w-full sm:w-auto">
-            <Link href="#membership">
+          <Button onClick={openModal} size="lg" className="w-full sm:w-auto">
               Join Now
               <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="bg-transparent border-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground w-full sm:w-auto">
-            <Link href="#booking">Book a Free Trial</Link>
+          <Button onClick={openModal} size="lg" variant="outline" className="bg-transparent border-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground w-full sm:w-auto">
+            Book a Free Trial
           </Button>
         </div>
       </div>

@@ -1,7 +1,10 @@
+'use client';
+
 import Link from 'next/link';
 import { Dumbbell, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { useLeadModal } from '@/hooks/use-lead-modal';
 
 const navLinks = [
   { href: '#classes', label: 'Classes' },
@@ -12,6 +15,8 @@ const navLinks = [
 ];
 
 const Header = () => {
+  const { openModal } = useLeadModal();
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-sm">
       <div className="container mx-auto flex h-20 max-w-7xl items-center justify-between px-6">
@@ -30,8 +35,8 @@ const Header = () => {
               {link.label}
             </Link>
           ))}
-          <Button asChild>
-            <Link href="#booking">Book Trial</Link>
+          <Button onClick={openModal}>
+            Book Trial
           </Button>
         </nav>
 
@@ -58,8 +63,8 @@ const Header = () => {
                     {link.label}
                   </Link>
                 ))}
-                 <Button asChild className="mt-4">
-                    <Link href="#booking">Book Trial</Link>
+                 <Button onClick={openModal} className="mt-4">
+                    Book Trial
                 </Button>
               </nav>
             </SheetContent>

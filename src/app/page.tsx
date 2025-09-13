@@ -9,10 +9,12 @@ import Facilities from '@/components/sections/facilities';
 import WorkoutTips from '@/components/sections/workout-tips';
 import Blog from '@/components/sections/blog';
 import Booking from '@/components/sections/booking';
+import { LeadModal } from '@/components/common/lead-modal';
 
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <LeadModal />
       <Header />
       <main className="flex-1">
         <Hero />
