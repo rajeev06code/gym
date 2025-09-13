@@ -30,7 +30,7 @@ const facilities = [
   {
     id: 5,
     name: 'Free Weights',
-    imageUrl: 'https://picsum.photos/seed/facility5/600/400',
+    imageUrl: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg',
     imageHint: 'barbell weights',
   },
   {
