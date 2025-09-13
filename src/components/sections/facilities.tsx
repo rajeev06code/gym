@@ -6,19 +6,19 @@ const facilities = [
   {
     id: 1,
     name: 'Cardio Zone',
-    imageUrl: 'https://picsum.photos/seed/facility1/600/400',
+    imageUrl: 'https://images.pexels.com/photos/4047159/pexels-photo-4047159.jpeg',
     imageHint: 'gym equipment',
   },
   {
     id: 2,
     name: 'Strength Area',
-    imageUrl: 'https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg',
+    imageUrl: 'https://images.pexels.com/photos/33879987/pexels-photo-33879987.jpeg',
     imageHint: 'weights dumbbells',
   },
   {
     id: 3,
     name: 'Yoga Studio',
-    imageUrl: 'https://picsum.photos/seed/facility3/600/400',
+    imageUrl: 'https://images.pexels.com/photos/33879988/pexels-photo-33879988.jpeg',
     imageHint: 'yoga studio',
   },
   {
@@ -30,7 +30,7 @@ const facilities = [
   {
     id: 5,
     name: 'Free Weights',
-    imageUrl: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg',
+    imageUrl: 'https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg',
     imageHint: 'barbell weights',
   },
   {
