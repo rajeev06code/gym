@@ -6,7 +6,7 @@ import Membership from '@/components/sections/membership';
 import Trainers from '@/components/sections/trainers';
 import Testimonials from '@/components/sections/testimonials';
 import Facilities from '@/components/sections/facilities';
-import AiWorkoutGenerator from '@/components/sections/ai-workout-generator';
+import WorkoutTips from '@/components/sections/workout-tips';
 import Blog from '@/components/sections/blog';
 import Booking from '@/components/sections/booking';
 
@@ -21,7 +21,7 @@ export default function Home() {
         <Trainers />
         <Testimonials />
         <Facilities />
-        <AiWorkoutGenerator />
+        <WorkoutTips />
         <Blog />
         <Booking />
       </main>

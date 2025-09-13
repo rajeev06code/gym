@@ -7,7 +7,7 @@ const navLinks = [
   { href: '#classes', label: 'Classes' },
   { href: '#membership', label: 'Membership' },
   { href: '#trainers', label: 'Trainers' },
-  { href: '#ai-workout', label: 'AI Coach' },
+  { href: '#workout-tips', label: 'Workout Tips' },
   { href: '#blog', label: 'Blog' },
 ];
 
