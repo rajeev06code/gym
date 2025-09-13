@@ -3,6 +3,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Clock, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
 
 const schedule = {
   Monday: [
@@ -56,7 +63,8 @@ const ClassSchedules = () => {
           </TabsList>
           {Object.entries(schedule).map(([day, classes]) => (
             <TabsContent key={day} value={day}>
-              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {/* Grid for md and larger screens */}
+              <div className="mt-8 hidden md:grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {classes.map((classItem, index) => (
                   <Card key={index} className={cn("bg-secondary border-primary/10 transition-all duration-300 hover:border-primary/50 animated-fade-in-up overflow-hidden group", "animated-fade-in-up")} style={{animationDelay: `${index * 100}ms`}}>
                     <div className="relative h-40 w-full">
@@ -83,6 +91,51 @@ const ClassSchedules = () => {
                     </CardContent>
                   </Card>
                 ))}
+              </div>
+               {/* Carousel for mobile screens */}
+              <div className="mt-8 md:hidden">
+                <Carousel
+                  opts={{
+                    align: 'start',
+                    loop: false,
+                  }}
+                  className="w-full"
+                >
+                  <CarouselContent>
+                    {classes.map((classItem, index) => (
+                      <CarouselItem key={index} className="basis-4/5">
+                        <div className="p-1 h-full">
+                          <Card className={cn("bg-secondary border-primary/10 h-full flex flex-col overflow-hidden group")}>
+                            <div className="relative h-40 w-full">
+                              <Image
+                                src={classItem.imageUrl}
+                                alt={classItem.name}
+                                fill
+                                className="object-cover"
+                                data-ai-hint={classItem.imageHint}
+                              />
+                            </div>
+                            <CardHeader>
+                              <CardTitle className="text-xl text-primary">{classItem.name}</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-3 text-sm flex-grow">
+                              <div className="flex items-center gap-2 text-muted-foreground">
+                                <Clock className="h-4 w-4 text-accent" />
+                                <span>{classItem.time}</span>
+                              </div>
+                              <div className="flex items-center gap-2 text-muted-foreground">
+                                <User className="h-4 w-4 text-accent" />
+                                <span>Trainer: {classItem.trainer}</span>
+                              </div>
+                            </CardContent>
+                          </Card>
+                        </div>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                   <CarouselPrevious className="-left-4" />
+                   <CarouselNext className="-right-4" />
+                </Carousel>
               </div>
             </TabsContent>
           ))}
