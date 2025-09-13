@@ -59,7 +59,7 @@ const Trainers = () => {
               </CardContent>
               <CardHeader className="pt-6">
                 <CardTitle className="text-2xl">{trainer.name}</CardTitle>
-                <p className="text-accent font-semibold">{trainer.specialization}</p>
+                <p className="text-primary font-semibold">{trainer.specialization}</p>
               </CardHeader>
               <CardFooter className="justify-center gap-4 pb-6">
                 <Link href={trainer.socials.twitter} className="text-muted-foreground hover:text-primary transition-colors">

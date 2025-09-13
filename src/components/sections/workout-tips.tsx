@@ -46,7 +46,7 @@ const WorkoutTips = () => {
             <Card key={index} className={cn("bg-card border-border transition-all duration-300 hover:border-primary/50 animated-fade-in-up")} style={{animationDelay: `${index * 100}ms`}}>
               <CardHeader>
                 <CardTitle className="flex items-center gap-3 text-xl">
-                  <CheckCircle className="h-6 w-6 text-accent" />
+                  <CheckCircle className="h-6 w-6 text-primary" />
                   <span>{tip.title}</span>
                 </CardTitle>
               </CardHeader>

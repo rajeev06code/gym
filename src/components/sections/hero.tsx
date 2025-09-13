@@ -33,7 +33,7 @@ const Hero = () => {
               <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="bg-transparent border-primary hover:bg-primary hover:text-primary-foreground w-full sm:w-auto">
+          <Button asChild size="lg" variant="outline" className="bg-transparent border-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground w-full sm:w-auto">
             <Link href="#booking">Book a Free Trial</Link>
           </Button>
         </div>

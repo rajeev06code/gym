@@ -79,7 +79,7 @@ const Membership = () => {
                 <ul className="space-y-4">
                   {plan.features.map((feature, index) => (
                     <li key={index} className="flex items-start">
-                      <Check className="h-5 w-5 text-accent mr-3 flex-shrink-0 mt-1" />
+                      <Check className="h-5 w-5 text-primary mr-3 flex-shrink-0 mt-1" />
                       <span className="text-muted-foreground">{feature}</span>
                     </li>
                   ))}

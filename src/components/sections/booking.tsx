@@ -20,19 +20,19 @@ const Booking = () => {
   };
 
   return (
-    <section id="booking" className="py-16 lg:py-24 bg-secondary animated-fade-in-up">
+    <section id="booking" className="py-16 lg:py-24 bg-card animated-fade-in-up">
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-md">
             <h2 className="font-headline text-3xl font-bold md:text-4xl">
-              Ready to <span className="text-accent">Ignite</span> Your Fitness Journey?
+              Ready to <span className="text-primary">Ignite</span> Your Fitness Journey?
             </h2>
             <p className="mt-4 text-lg text-muted-foreground">
               Your transformation starts with a single step. Book a free trial class to experience the Apex Fitness difference firsthand. No commitment, just pure energy and expert guidance.
             </p>
           </div>
           <div>
-            <Card className="bg-card border-primary/20">
+            <Card className="bg-secondary border-primary/20">
               <CardHeader>
                 <CardTitle>Book Your Free Trial</CardTitle>
                 <CardDescription>Fill out the form below to get started.</CardDescription>
