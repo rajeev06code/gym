@@ -6,13 +6,13 @@ const facilities = [
   {
     id: 1,
     name: 'Cardio Zone',
-    imageUrl: 'https://picsum.photos/seed/facility1/600/400',
+    imageUrl: 'https://images.pexels.com/photos/33879987/pexels-photo-33879987.jpeg',
     imageHint: 'gym equipment',
   },
   {
     id: 2,
     name: 'Strength Area',
-    imageUrl: 'https://picsum.photos/seed/facility2/600/400',
+    imageUrl: 'https://images.pexels.com/photos/4047159/pexels-photo-4047159.jpeg',
     imageHint: 'weights dumbbells',
   },
   {
