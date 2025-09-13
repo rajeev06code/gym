@@ -53,6 +53,9 @@ const Footer = () => {
 
         <div className="mt-12 border-t border-border pt-8 text-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Apex Fitness. All rights reserved.</p>
+          <p className="mt-2">
+            Designed by <Link href="https://pixelbuilders.in" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">PixelBuilders</Link>
+          </p>
         </div>
       </div>
     </footer>

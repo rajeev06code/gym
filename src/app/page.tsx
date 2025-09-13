@@ -25,7 +25,7 @@ export default function Home() {
           <Testimonials />
           <Facilities />
           <WorkoutTips />
-          <Blog />
+          {/* <Blog /> */}
           <Booking />
         </div>
       </main>
