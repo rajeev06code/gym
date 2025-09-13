@@ -6,7 +6,7 @@ const facilities = [
   {
     id: 1,
     name: 'Cardio Zone',
-    imageUrl: 'https://images.pexels.com/photos/33879987/pexels-photo-33879987.jpeg',
+    imageUrl: 'https://images.pexels.com/photos/1954524/pexels-photo-1954524.jpeg',
     imageHint: 'gym equipment',
   },
   {
