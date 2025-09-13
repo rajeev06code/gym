@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
 const facilities = [
@@ -30,27 +30,15 @@ const facilities = [
   {
     id: 5,
     name: 'Free Weights',
-    imageUrl: 'https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg',
+    imageUrl: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg',
     imageHint: 'barbell weights',
   },
   {
     id: 6,
-    name: 'HIIT Zone',
+    name: 'Group Fitness Room',
     imageUrl: 'https://picsum.photos/seed/facility6/600/400',
-    imageHint: 'gym class',
-  },
-  {
-    id: 7,
-    name: 'Supplement Counter',
-    imageUrl: 'https://picsum.photos/seed/facility7/600/400',
-    imageHint: 'protein powder',
-  },
-  {
-    id: 8,
-    name: 'Reception',
-    imageUrl: 'https://picsum.photos/seed/facility8/600/400',
-    imageHint: 'gym reception',
-  },
+    imageHint: 'group fitness',
+  }
 ];
 
 const Facilities = () => {
@@ -65,23 +53,24 @@ const Facilities = () => {
             Our gym is equipped with top-of-the-line machines and amenities to provide you with the best workout experience.
           </p>
         </div>
-        <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
-          {facilities.map((facility, index) => (
-            <Card key={facility.id} className={cn("overflow-hidden group relative aspect-w-1 aspect-h-1", "animated-fade-in-up")} style={{animationDelay: `${index * 100}ms`}}>
-              <Image
-              src={facility.imageUrl}
-              alt={facility.name}
-              fill
-            
-              className="object-cover transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-all duration-300 group-hover:from-black/60"></div>
-              <CardContent className="absolute bottom-0 left-0 p-4">
-                <h3 className="font-semibold text-lg text-white transition-all duration-300 group-hover:text-primary">{facility.name}</h3>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+          <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                {facilities.map((facility, index) => (
+                  <Card key={facility.id} className={cn("flex flex-col overflow-hidden group transition-all duration-300 hover:shadow-primary/20 hover:shadow-lg hover:-translate-y-1", `animated-fade-in-up`)} style={{animationDelay: `${index * 150}ms`}}>
+                    <div className="relative h-56 w-full">
+                      <Image
+                        src={facility.imageUrl}
+                        alt={facility.name}
+                        fill
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        data-ai-hint={facility.imageHint}
+                      />
+                    </div>
+                    <CardContent className="p-4 bg-secondary">
+                      <h3 className="text-lg font-semibold text-foreground">{facility.name}</h3>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
       </div>
     </section>
   );
