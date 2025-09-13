@@ -6,13 +6,13 @@ const facilities = [
   {
     id: 1,
     name: 'Cardio Zone',
-    imageUrl: 'https://images.pexels.com/photos/1954524/pexels-photo-1954524.jpeg',
+    imageUrl: 'https://picsum.photos/seed/facility1/600/400',
     imageHint: 'gym equipment',
   },
   {
     id: 2,
     name: 'Strength Area',
-    imageUrl: 'https://images.pexels.com/photos/4047159/pexels-photo-4047159.jpeg',
+    imageUrl: 'https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg',
     imageHint: 'weights dumbbells',
   },
   {
@@ -72,6 +72,7 @@ const Facilities = () => {
               src={facility.imageUrl}
               alt={facility.name}
               fill
+            
               className="object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-all duration-300 group-hover:from-black/60"></div>
