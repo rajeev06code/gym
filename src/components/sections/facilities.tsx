@@ -30,7 +30,7 @@ const facilities = [
   {
     id: 5,
     name: 'Free Weights',
-    imageUrl: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg',
+    imageUrl: 'https://images.pexels.com/photos/1552242/pexels-photo-1552242.jpeg',
     imageHint: 'barbell weights',
   },
   {
@@ -69,12 +69,10 @@ const Facilities = () => {
           {facilities.map((facility, index) => (
             <Card key={facility.id} className={cn("overflow-hidden group relative aspect-w-1 aspect-h-1", "animated-fade-in-up")} style={{animationDelay: `${index * 100}ms`}}>
               <Image
-                src={facility.imageUrl}
-                alt={facility.name}
-                fill
-                sizes="(max-width: 768px) 50vw, 25vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-110"
-                data-ai-hint={facility.imageHint}
+              src={facility.imageUrl}
+              alt={facility.name}
+              fill
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-all duration-300 group-hover:from-black/60"></div>
               <CardContent className="absolute bottom-0 left-0 p-4">
