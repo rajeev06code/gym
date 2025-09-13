@@ -11,7 +11,7 @@ const navLinks = [
   { href: '#membership', label: 'Membership' },
   { href: '#trainers', label: 'Trainers' },
   { href: '#workout-tips', label: 'Workout Tips' },
-  { href: '#blog', label: 'Blog' },
+  // { href: '#blog', label: 'Blog' },
 ];
 
 const Header = () => {
