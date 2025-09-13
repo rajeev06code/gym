@@ -8,7 +8,7 @@ const Hero = () => {
     <section className="relative h-screen min-h-[600px] flex flex-col items-center justify-center text-center text-white overflow-hidden">
       <div className="absolute inset-0 w-full h-full">
         <Image
-          src="https://picsum.photos/seed/hero/1920/1080"
+          src="https://images.pexels.com/photos/1954524/pexels-photo-1954524.jpeg"
           alt="People training in a modern gym"
           fill
           priority
